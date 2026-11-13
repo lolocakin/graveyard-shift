@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graveyard Shift</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎃 Graveyard Shift</h1>
+            <div class="moon">🌕</div>
+        </header>
+        <div class="ghost-accent">👻</div>
+        <div class="pumpkin-accent">🎃</div>
+
+        <main>
+            <section class="streak-section">
+                <h2>Current Streak</h2>
+                <div class="streak-counter" id="streak">0 days</div>
+            </section>
+
+            <section class="check-in-section">
+                <h2>Check In</h2>
+                <button id="checkInBtn" class="check-in-btn">🌙 Check In</button>
+                <p id="checkInStatus" class="status-message"></p>
+            </section>
+
+            <section class="countdown-section">
+                <h2>Dawn Countdown</h2>
+                <div class="countdown" id="countdown">00:00:00</div>
+            </section>
+
+            <section class="shift-log-section">
+                <h2>Shift Log</h2>
+                <ul id="shiftLog" class="shift-log-list"></ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

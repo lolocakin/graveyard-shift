@@ -1,0 +1,49 @@
+Warning: Kiro CLI is running as root. Tools and commands can create root-owned files or change permissions. Restart without sudo unless elevated access is intentional.
+Hide this warning: kiro-cli settings app.warnOnElevatedPrivileges false
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+I'll fix the `calculateStreak()` function. Let me first read the current `app.js` to understand the context.
+
+[tool] Read File
+[tool] status: InProgress
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=12
+[tool] status: Completed
+Now I'll replace the `calculateStreak()` function with the simpler day-by-day walk implementation:
+
+[tool] Replace in File
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=14
+[tool] status: Pending
+[tool] status: Completed
+Here's the fixed `calculateStreak()` function:
+
+```javascript
+    // Calculate current streak (consecutive days ending today)
+    function calculateStreak() {
+        const checkIns = getCheckIns();
+        if (checkIns.length === 0) return 0;
+        
+        const checkedDates = new Set(checkIns);
+        
+        // Start from today or yesterday (whichever is available)
+        let currentDate = getTodayString();
+        if (!checkedDates.has(currentDate)) {
+            currentDate = getYesterdayString();
+            if (!checkedDates.has(currentDate)) {
+                return 0;
+            }
+        }
+        
+        let streak = 0;
+        
+        // Step one calendar day backward at a time while dates exist in the Set
+        while (checkedDates.has(currentDate)) {
+            streak++;
+            const [year, month, day] = currentDate.split('-').map(Number);
+            const prevDate = new Date(year, month - 1, day);
+            prevDate.setDate(prevDate.getDate() - 1);
+            currentDate = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}-${String(prevDate.getDate()).padStart(2, '0')}`;
+        }
+        
+        return streak;
+    }
+```[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=7
+
