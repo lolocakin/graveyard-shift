@@ -11,12 +11,42 @@ body {
     min-height: 100vh;
     padding: 20px;
     line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Twinkling starfield (pure CSS, layered radial gradients) */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 28% 64%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+        radial-gradient(2px 2px at 43% 9%, rgba(255, 244, 214, 0.9) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 57% 38%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+        radial-gradient(2px 2px at 68% 76%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 79% 22%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+        radial-gradient(2px 2px at 88% 55%, rgba(255, 244, 214, 0.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 5% 82%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 36% 88%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(2px 2px at 93% 90%, rgba(255, 255, 255, 0.6) 50%, transparent 51%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
 }
 
 .container {
     max-width: 480px;
     margin: 0 auto;
     padding-bottom: 40px;
+    position: relative;
+    z-index: 1;
 }
 
 header {
@@ -29,12 +59,33 @@ h1 {
     font-size: 2.5rem;
     color: #f0f0f0;
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    margin-bottom: 6px;
+}
+
+.tagline {
+    color: #a0a0c0;
+    font-style: italic;
+    font-size: 1rem;
     margin-bottom: 10px;
 }
 
 .moon {
     font-size: 4rem;
     animation: pulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(255, 244, 180, 0.45));
+}
+
+.moon-phase {
+    color: #ffd700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.greeting {
+    color: #c9c9e0;
+    font-size: 1rem;
+    margin-top: 8px;
 }
 
 @keyframes pulse {
@@ -55,6 +106,22 @@ section {
     margin-bottom: 20px;
     border: 1px solid rgba(255, 200, 150, 0.2);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    animation: rise 0.6s ease-out both;
+}
+
+section:nth-of-type(2) { animation-delay: 0.08s; }
+section:nth-of-type(3) { animation-delay: 0.16s; }
+section:nth-of-type(4) { animation-delay: 0.24s; }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 h2 {
@@ -72,6 +139,21 @@ h2 {
     font-weight: bold;
 }
 
+.milestone {
+    text-align: center;
+    color: #ffcfa1;
+    font-size: 1rem;
+    margin-top: 6px;
+    min-height: 1.2em;
+}
+
+.stats-line {
+    text-align: center;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
 .check-in-section {
     text-align: center;
 }
@@ -87,6 +169,7 @@ h2 {
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    min-height: 56px;
 }
 
 .check-in-btn:hover {
@@ -122,6 +205,30 @@ h2 {
     color: #ffd700;
     text-align: center;
     font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.night-progress-track {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.night-progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #5a3a10 0%, #ffd700 100%);
+    border-radius: 5px;
+    transition: width 1s linear;
+}
+
+.night-progress-label {
+    text-align: center;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    margin-top: 8px;
 }
 
 .shift-log-list {
@@ -143,6 +250,11 @@ h2 {
     border-left-color: #ffd700;
 }
 
+.shift-log-item.today {
+    border-left-color: #ffd700;
+    background: rgba(90, 58, 16, 0.35);
+}
+
 .shift-date {
     font-size: 1rem;
     color: #e0e0e0;
@@ -153,6 +265,13 @@ h2 {
     color: #a0a0a0;
 }
 
+footer {
+    text-align: center;
+    color: #666680;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
 .ghost-accent {
     position: fixed;
     bottom: 20px;
@@ -160,6 +279,7 @@ h2 {
     font-size: 2rem;
     opacity: 0.6;
     animation: float 4s ease-in-out infinite;
+    z-index: 1;
 }
 
 .pumpkin-accent {
@@ -168,6 +288,7 @@ h2 {
     right: 20px;
     font-size: 2.5rem;
     animation: float 5s ease-in-out infinite reverse;
+    z-index: 1;
 }
 
 @keyframes float {
@@ -183,25 +304,39 @@ h2 {
     h1 {
         font-size: 2rem;
     }
-    
+
     .moon {
         font-size: 3rem;
     }
-    
+
     .streak-counter {
         font-size: 2rem;
     }
-    
+
     .countdown {
         font-size: 2.5rem;
     }
-    
+
     .check-in-btn {
         padding: 15px 30px;
         font-size: 1.2rem;
     }
-    
+
     section {
         padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon,
+    .ghost-accent,
+    .pumpkin-accent,
+    body::before,
+    section {
+        animation: none;
+    }
+
+    .night-progress-bar {
+        transition: none;
     }
 }

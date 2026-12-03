@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Graveyard Shift — a Halloween-themed night-shift companion: one-tap check-in, streaks, and a live countdown to dawn.">
+    <meta name="theme-color" content="#0a0a12">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌕</text></svg>">
     <title>Graveyard Shift</title>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -10,7 +13,10 @@
     <div class="container">
         <header>
             <h1>🎃 Graveyard Shift</h1>
-            <div class="moon">🌕</div>
+            <p class="tagline">Your companion until dawn</p>
+            <div class="moon" id="moon">🌕</div>
+            <div class="moon-phase" id="moonPhase"></div>
+            <p class="greeting" id="greeting"></p>
         </header>
         <div class="ghost-accent">👻</div>
         <div class="pumpkin-accent">🎃</div>
@@ -19,6 +25,8 @@
             <section class="streak-section">
                 <h2>Current Streak</h2>
                 <div class="streak-counter" id="streak">0 days</div>
+                <p class="milestone" id="milestone"></p>
+                <p class="stats-line" id="statsLine"></p>
             </section>
 
             <section class="check-in-section">
@@ -30,6 +38,10 @@
             <section class="countdown-section">
                 <h2>Dawn Countdown</h2>
                 <div class="countdown" id="countdown">00:00:00</div>
+                <div class="night-progress-track">
+                    <div class="night-progress-bar" id="nightProgress"></div>
+                </div>
+                <p class="night-progress-label" id="nightProgressLabel"></p>
             </section>
 
             <section class="shift-log-section">
@@ -37,6 +49,10 @@
                 <ul id="shiftLog" class="shift-log-list"></ul>
             </section>
         </main>
+
+        <footer>
+            <p>Built with Kiro CLI · Kiroween 2026 — Skeleton Crew</p>
+        </footer>
     </div>
 
     <script src="app.js"></script>

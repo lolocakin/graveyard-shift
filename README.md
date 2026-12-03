@@ -15,20 +15,23 @@ Works at minimum width of 360px (mobile-friendly).
 
 ## Features
 
-- **Big One-Tap Check-In**: Record your shift check-in with a single tap. Same-day repeat clicks show "already checked in" state to prevent duplicates.
+- **Big One-Tap Check-In**: Record your shift check-in with a single tap. Same-day repeat clicks show "already checked in" state to prevent duplicates. A short vibration confirms the tap on mobile.
 
-- **Streak Counter**: Tracks consecutive days with check-ins (today or yesterday maintains the streak). Displays prominently in large golden text.
+- **Streak Counter**: Tracks consecutive days with check-ins (today or yesterday maintains the streak). Displays prominently in large golden text, with a milestone message that changes as your streak grows, plus total nights and best-streak stats.
 
-- **Countdown to Dawn**: Live countdown in HH:MM:SS format that updates every second, counting down to the next 6:00 AM local time.
+- **Real Moon Phase**: The header moon shows tonight's actual moon phase (computed from the lunar cycle) with its phase name, and a time-aware greeting keeps you company through the night.
 
-- **Shift Log**: Displays past check-ins newest first, with full date and weekday name for each entry.
+- **Countdown to Dawn**: Live countdown in HH:MM:SS format that updates every second, counting down to the next 6:00 AM local time — with a "night progress" bar showing how much of the night is already behind you.
+
+- **Shift Log**: Displays past check-ins newest first, with full date and weekday name for each entry; tonight's entry is highlighted.
 
 - **Design**:
-  - Dark midnight gradient background
-  - Animated full moon header
+  - Dark midnight gradient background with a twinkling CSS starfield
+  - Animated moon header with a soft glow
   - Floating ghost and pumpkin emoji accents
   - Large, readable typography
   - Single-column mobile layout
+  - Respects `prefers-reduced-motion`
   - Tasteful spooky aesthetic without visual clutter
 
 ## Files
